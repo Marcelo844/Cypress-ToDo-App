@@ -1,0 +1,15 @@
+{
+  "name": "todo-frontend-cypress",
+  "version": "1.0.0",
+  "description": "SPA ToDo testada com Cypress",
+  "scripts": {
+    "dev": "lite-server -c bs-config.json",
+    "cy:open": "cypress open",
+    "test:e2e": "cypress run --e2e"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "cypress": "^14.5.4",
+    "lite-server": "^2.6.1"
+  }
+}
