@@ -15,7 +15,6 @@ $('#btn-criar').addEventListener('click', async () => {
     body: JSON.stringify({ titulo, descricao, encerramento, status: "pendente" })
   });
   await carregarTarefas();
-  // limpa formulário para melhorar UX e facilitar testes
   $('#titulo').value = '';
   $('#descricao').value = '';
   $('#encerramento').value = '';
@@ -82,10 +81,7 @@ async function carregarTarefas() {
     });
   });
 }
-
-// primeira carga
 carregarTarefas().catch(() => {
-  // feedback simples caso API esteja offline
   $('#tarefas-geral').innerHTML = '<li>API offline</li>';
   $('#tarefas-pendentes').innerHTML = '<li>API offline</li>';
 });

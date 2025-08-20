@@ -3,7 +3,6 @@ describe('API ToDo List', () => {
   let idCriado;
 
   before(() => {
-    // garante estado limpo em cada rodada
     cy.request('POST', `${API}/__reset`);
   });
 

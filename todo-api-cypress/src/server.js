@@ -2,20 +2,18 @@ const express = require('express');
 const cors = require('cors');
 
 const app = express();
-app.use(cors()); // habilita CORS para o frontend em outra porta
+app.use(cors()); 
 app.use(express.json());
 
 let tarefas = [];
 let idAtual = 1;
 
-// Rota utilitária para testes (reset do estado) — NÃO use em produção
 app.post('/__reset', (req, res) => {
   tarefas = [];
   idAtual = 1;
   res.status(204).end();
 });
 
-// 1. Criar tarefa
 app.post('/tarefas', (req, res) => {
   const { titulo, descricao, status = 'pendente', encerramento } = req.body;
   const novaTarefa = { id: idAtual++, titulo, descricao, status, encerramento };
@@ -23,19 +21,16 @@ app.post('/tarefas', (req, res) => {
   res.status(201).json(novaTarefa);
 });
 
-// 2. Listar todas
 app.get('/tarefas', (req, res) => {
   res.json(tarefas);
 });
 
-// 3. Buscar por ID
 app.get('/tarefas/:id', (req, res) => {
   const tarefa = tarefas.find(t => t.id == req.params.id);
   if (!tarefa) return res.status(404).json({ erro: 'Tarefa não encontrada' });
   res.json(tarefa);
 });
 
-// 4. Editar tarefa
 app.put('/tarefas/:id', (req, res) => {
   const tarefa = tarefas.find(t => t.id == req.params.id);
   if (!tarefa) return res.status(404).json({ erro: 'Tarefa não encontrada' });
@@ -49,7 +44,6 @@ app.put('/tarefas/:id', (req, res) => {
   res.json(tarefa);
 });
 
-// 5. Excluir tarefa
 app.delete('/tarefas/:id', (req, res) => {
   tarefas = tarefas.filter(t => t.id != req.params.id);
   res.status(204).end();
